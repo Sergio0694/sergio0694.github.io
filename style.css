@@ -1,0 +1,397 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1b1d24;
+  --muted: #5b6070;
+  --line: #e3e5ec;
+  --surface: #f5f6fa;
+  --accent: #2458d6;
+  --font: system-ui, "Segoe UI Variable Text", "Segoe UI", -apple-system, Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1118;
+    --fg: #eceef4;
+    --muted: #9aa1b3;
+    --line: #262b38;
+    --surface: #161a24;
+    --accent: #7aa7ff;
+  }
+}
+
+/* The OneLocker landing page is always dark, to match the screenshots. */
+.landing {
+  --bg: #060b1c;
+  --fg: #f2f4fb;
+  --muted: #a7afc6;
+  --line: #1c2540;
+  --surface: #0d1530;
+  --accent: #7aa7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.65 var(--font);
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+
+p,
+ul {
+  margin: 0 0 1em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.wrap {
+  width: min(100% - 3rem, 44rem);
+  margin-inline: auto;
+}
+
+.wrap-wide {
+  width: min(100% - 3rem, 70rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  padding: 1.25rem 0;
+}
+
+.site-header .wrap,
+.site-header .wrap-wide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--fg);
+}
+
+.site-footer {
+  margin-top: 5rem;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer .wrap,
+.site-footer .wrap-wide {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+.site-footer a:hover {
+  color: var(--fg);
+}
+
+/* Personal home page */
+
+.home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(48rem 26rem at 50% -4rem, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    var(--bg);
+}
+
+.profile {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: none;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--accent), 0 0.75rem 1.5rem color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.profile h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  letter-spacing: -0.03em;
+}
+
+.profile .bio {
+  width: min(100%, 34rem);
+  margin-bottom: 2.5rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  width: min(100%, 32rem);
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--fg);
+  text-align: left;
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.card svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+}
+
+.card strong {
+  display: block;
+  line-height: 1.3;
+}
+
+.card span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    transform: none;
+  }
+}
+
+.home .site-footer {
+  margin-top: 0;
+}
+
+.home .site-footer .wrap {
+  justify-content: center;
+}
+
+/* Legal pages */
+
+.document {
+  padding: 2rem 0 0;
+}
+
+.document h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.01em;
+}
+
+.document h2 {
+  margin-top: 2em;
+  font-size: 1.2rem;
+}
+
+.document .updated {
+  color: var(--muted);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* OneLocker landing page */
+
+.hero {
+  position: relative;
+  overflow-x: clip;
+  padding: 2rem 0 0;
+  text-align: center;
+  background:
+    radial-gradient(60rem 28rem at 50% 18rem, rgba(46, 94, 255, 0.35), transparent 70%),
+    radial-gradient(40rem 22rem at 85% 0, rgba(139, 92, 246, 0.25), transparent 70%);
+}
+
+.hero .app-icon {
+  width: 6rem;
+  height: 6rem;
+  margin: 3rem auto 1.25rem;
+  filter: drop-shadow(0 1rem 1.25rem rgba(0, 0, 0, 0.7)) drop-shadow(0 0 2rem rgba(122, 90, 255, 0.35));
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.25rem);
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  width: min(100%, 40rem);
+  margin: 0 auto 2rem;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+}
+
+.shot {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.55), 0 0 6rem rgba(46, 94, 255, 0.2);
+}
+
+.hero .shot {
+  margin: 3.5rem auto 0;
+}
+
+.band {
+  padding: 6rem 0 0;
+}
+
+.band h2 {
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+.band .intro {
+  width: min(100%, 38rem);
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.band h2 {
+  text-align: center;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.features h3 {
+  margin-bottom: 0.4em;
+  font-size: 1.1rem;
+}
+
+.features p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.cta {
+  text-align: center;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .band .shot,
+    .features li {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
