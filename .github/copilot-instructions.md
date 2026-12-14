@@ -9,7 +9,7 @@ All site content lives in `site\`, which is what gets published; the repo root h
 ## Rules
 
 - Hand-written HTML and CSS only. Do not add Jekyll, a site generator, a bundler or npm. Reason: all edits are made by agents, plain HTML allows any design, and nothing needs installing or building.
-- Every page is served from a folder URL (`/onelocker/privacy/`), and links between pages use that folder form, relative to the page (`../privacy/`, `../`, `./`), never `index.html` and never root-absolute (`/style.css`). Assets are relative too (`../style.css`). Pages are not meant to be opened by double-click: a file opened from disk has no server to resolve the folder, so preview with `dotnet run preview.cs`.
+- Every page is served from a folder URL (`/onelocker/privacy/`), and links between pages use that folder form, relative to the page (`../privacy/`, `../`, `./`), never `index.html` and never root-absolute (`/style.css`). Assets are relative too (`../style.css`). Pages are not meant to be opened by double-click: a file opened from disk has no server to resolve the folder, so preview with `dotnet run build\preview.cs`.
 - Each page is `folder/index.html`, and it is also reachable at `folder/index.html` on the live site, which search engines would index as a duplicate. So every page declares its folder URL on `https://www.pedri.it` as `<link rel="canonical">`, and `site\sitemap.xml` lists exactly those URLs. A new page needs both. Directory and file names are lowercase.
 - The only third-party code is Microsoft's `ms-store-badge` web component, which renders the Store badge. Keep `productid` as is and give each badge a distinct `cid` (`onelocker-site-<placement>`) so Partner Center reports show which one was clicked. Do not host a copy of the badge image.
 - Header, navigation and footer are repeated in every page; when one changes, update all pages. Shared styling lives in one stylesheet.
@@ -18,7 +18,7 @@ All site content lives in `site\`, which is what gets published; the repo root h
 
 ## Validating changes
 
-There is no build or test step. Preview the site with `dotnet run preview.cs`, which serves `site\` at `http://localhost:8080/` the way Pages does, then click every internal link. After pushing, the workflow deploys within a minute or two.
+There is no build or test step. Preview the site with `dotnet run build\preview.cs` from the repository root, which serves `site\` at `http://localhost:8080/` the way Pages does, then click every internal link. After pushing, the workflow deploys within a minute or two.
 
 ## Writing
 
