@@ -10,7 +10,7 @@ All site content lives in `site\`, which is what gets published; the repo root h
 
 - Hand-written HTML and CSS only. Do not add Jekyll, a site generator, a bundler or npm. Reason: all edits are made by agents, plain HTML allows any design, and nothing needs installing or building.
 - Every page is served from a folder URL (`/onelocker/privacy/`), and links between pages use that folder form, relative to the page (`../privacy/`, `../`, `./`), never `index.html` and never root-absolute (`/style.css`). Assets are relative too (`../style.css`). Pages are not meant to be opened by double-click: a file opened from disk has no server to resolve the folder, so preview with `dotnet run preview.cs`.
-- Each page is `folder/index.html`. Directory and file names are lowercase.
+- Each page is `folder/index.html`, and it is also reachable at `folder/index.html` on the live site, which search engines would index as a duplicate. So every page declares its folder URL on `https://www.pedri.it` as `<link rel="canonical">`, and `site\sitemap.xml` lists exactly those URLs. A new page needs both. Directory and file names are lowercase.
 - The only third-party code is Microsoft's `ms-store-badge` web component, which renders the Store badge. Keep `productid` as is and give each badge a distinct `cid` (`onelocker-site-<placement>`) so Partner Center reports show which one was clicked. Do not host a copy of the badge image.
 - Header, navigation and footer are repeated in every page; when one changes, update all pages. Shared styling lives in one stylesheet.
 - OneLocker pages live at `/onelocker/`, `/onelocker/privacy/` and `/onelocker/terms/`. These exact URLs are registered with Google's OAuth consent screen: never rename or move them.
