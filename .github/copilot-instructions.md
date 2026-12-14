@@ -14,7 +14,7 @@ All site content lives in `site\`, which is what gets published; the repo root h
 - The only third-party code is Microsoft's `ms-store-badge` web component, which renders the Store badge. Keep `productid` as is and give each badge a distinct `cid` (`onelocker-site-<placement>`) so Partner Center reports show which one was clicked. Do not host a copy of the badge image.
 - Header, navigation and footer are repeated in every page; when one changes, update all pages. Shared styling lives in one stylesheet.
 - OneLocker pages live at `/onelocker/`, `/onelocker/privacy/` and `/onelocker/terms/`. These exact URLs are registered with Google's OAuth consent screen: never rename or move them.
-- Pages need `<meta name="viewport">`, a `lang` attribute, and light and dark themes through `prefers-color-scheme`.
+- Pages need `<meta name="viewport">`, a `lang` attribute, a `<meta name="description">`, Open Graph tags (`og:type`, `og:title`, `og:description`, `og:url` equal to the canonical address, `og:image` with `og:image:alt`) and `twitter:card` set to `summary`, so a shared link shows a small thumbnail. The OneLocker pages use `onelocker\images\icon.png`, a PNG because link previews do not render SVG; the home page uses the live GitHub avatar address so the picture stays current. Pages also need light and dark themes through `prefers-color-scheme`.
 
 ## Validating changes
 
