@@ -140,6 +140,12 @@ img {
   gap: 1.25rem;
 }
 
+.site-footer .legal {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
 .site-footer a {
   color: var(--muted);
 }
