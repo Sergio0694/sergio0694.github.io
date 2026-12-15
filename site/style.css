@@ -36,10 +36,12 @@
 
 html {
   scroll-behavior: smooth;
+  overscroll-behavior: none;
 }
 
 body {
   margin: 0;
+  overscroll-behavior: none;
   background: var(--bg);
   color: var(--fg);
   font: 1rem/1.65 var(--font);
