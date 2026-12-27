@@ -37,6 +37,8 @@
 html {
   scroll-behavior: smooth;
   overscroll-behavior: none;
+  /* Keeps the margins the same whether or not a page is tall enough to scroll. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -294,6 +296,604 @@ img {
 
 .nowrap {
   white-space: nowrap;
+}
+
+/* Icon pack editor and guide */
+
+:root {
+  --danger: #c62828;
+  --warning: #8a5a00;
+  --success: #1e7b34;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --danger: #ff7b7b;
+    --warning: #f0b44c;
+    --success: #6fd08c;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.tool h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.01em;
+}
+
+.tool-intro {
+  max-width: 44rem;
+  padding-top: 2rem;
+}
+
+.tool-intro p,
+.local-note,
+.hint {
+  color: var(--muted);
+}
+
+.local-note {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  width: 100%;
+  height: 100%;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.choice:hover,
+.choice:focus-visible,
+.choice.dragging {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.choice.dragging {
+  border-style: dashed;
+}
+
+.choice svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 0.5rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.choice strong {
+  font-size: 1.15rem;
+}
+
+.choice span {
+  color: var(--muted);
+}
+
+.back {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.back:hover {
+  color: var(--fg);
+}
+
+#editor h1 {
+  margin-top: 0.5rem;
+}
+
+.panel {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.panel h2 {
+  font-size: 1.2rem;
+}
+
+.count {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.field > span,
+.field > label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field em {
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.hint,
+.error-text {
+  font-size: 0.8rem;
+}
+
+.error-text {
+  color: var(--danger);
+}
+
+.error-text:empty {
+  display: none;
+}
+
+.tool input,
+.tool select {
+  min-width: 0;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.tool input:focus,
+.tool select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.tool input.invalid {
+  border-color: var(--danger);
+}
+
+.tool input.invalid:focus {
+  outline-color: var(--danger);
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.button {
+  flex: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--accent);
+}
+
+.button:active {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+}
+
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.button.primary:hover {
+  filter: brightness(1.08);
+}
+
+.button.primary:active {
+  filter: brightness(0.9);
+}
+
+.button:disabled {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: not-allowed;
+  filter: none;
+}
+
+.preview-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+}
+
+.preview-thumb img {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.dropzone {
+  padding: 1.5rem;
+  border: 2px dashed var(--line);
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.dropzone p {
+  margin: 0 0 0.75rem;
+}
+
+.dropzone .hint {
+  margin: 0.75rem 0 0;
+}
+
+.dropzone.dragging {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon-grid:empty {
+  display: none;
+}
+
+.icon-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--bg);
+}
+
+.icon-item input {
+  background: var(--surface);
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 1.25rem;
+}
+
+/* A mid-grey checkerboard, so white and black artwork both show without a background in either theme. */
+.preview.no-background,
+.preview-thumb.no-background {
+  background: conic-gradient(#8a8f9c 25%, #a3a8b4 0 50%, #8a8f9c 0 75%, #a3a8b4 0) 0 0 / 1rem 1rem;
+}
+
+.preview img {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+}
+
+.remove {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: none;
+  color: var(--muted);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--danger);
+}
+
+.color-row {
+  align-items: stretch;
+}
+
+/* The color button: a picker glyph until a color is chosen, then filled with it. */
+.swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.swatch:hover {
+  border-color: var(--accent);
+}
+
+.swatch:active {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+}
+
+.swatch.set:hover {
+  filter: brightness(1.15);
+}
+
+.swatch.set:active {
+  filter: brightness(0.85);
+}
+
+.swatch:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.swatch svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.swatch.set svg {
+  visibility: hidden;
+}
+
+/* The native input covers the button, so a click opens the browser's color picker. */
+.tool .swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.inline .clear {
+  padding-inline: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.warnings {
+  margin: 0;
+  color: var(--warning);
+  font-size: 0.8rem;
+}
+
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+/* Notification bars, styled after the app's: tinted by severity, with a round badge. Bars of one kind sit closer
+   together than the groups do. */
+.notices,
+.notices > div:not(.notice) {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.notices > div:not(.notice) {
+  gap: 0.75rem;
+}
+
+.notices:has(.notice) {
+  margin-bottom: 1.5rem;
+}
+
+.notices > div:not(.notice):not(:has(.notice)) {
+  display: none;
+}
+
+/* Lets the warnings from separate sources stack as one group. */
+.warning-group > div {
+  display: contents;
+}
+
+.notice {
+  --tone: var(--accent);
+  --badge: "i";
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--tone) 13%, var(--surface));
+}
+
+.notice::before {
+  content: var(--badge);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.175rem;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.notice.error {
+  --tone: var(--danger);
+  --badge: "\00d7";
+}
+
+.notice.warning {
+  --tone: var(--warning);
+  --badge: "!";
+}
+
+.notice.success {
+  --tone: var(--success);
+  --badge: "\2713";
+}
+
+.notice > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.notice p,
+.notice ul {
+  margin: 0;
+}
+
+.notice ul {
+  margin-top: 0.4rem;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.notice .close {
+  flex: none;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: none;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.notice .close:hover {
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+  color: var(--fg);
+}
+
+.code {
+  position: relative;
+  margin: 0 0 1.25rem;
+}
+
+.code pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  font: 0.85rem/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.code .copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.code .key {
+  color: var(--accent);
+}
+
+.code .string {
+  color: var(--success);
+}
+
+.code .number,
+.code .literal {
+  color: var(--warning);
+}
+
+.document code {
+  font: 0.9em ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.document table {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.document th,
+.document td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
 }
 
 /* OneLocker landing page */

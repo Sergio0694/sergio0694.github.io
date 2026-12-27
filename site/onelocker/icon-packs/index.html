@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneLocker icon packs</title>
+  <meta name="description" content="Make your own full-color icon packs for OneLocker in your browser, from your own SVG files.">
+  <link rel="canonical" href="https://www.pedri.it/onelocker/icon-packs/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OneLocker icon packs">
+  <meta property="og:description" content="Make your own full-color icon packs for OneLocker in your browser, from your own SVG files.">
+  <meta property="og:url" content="https://www.pedri.it/onelocker/icon-packs/">
+  <meta property="og:image" content="https://www.pedri.it/onelocker/images/icon.png">
+  <meta property="og:image:alt" content="The OneLocker app icon, a padlock">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="../images/icon.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <script type="module" src="chooser.js"></script>
+</head>
+<body class="tool">
+  <header class="site-header">
+    <div class="wrap-wide">
+      <a class="brand" href="../">
+        <img src="../images/icon.svg" alt="" width="32" height="32">
+        OneLocker
+      </a>
+      <nav>
+        <a href="./">Icon packs</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-wide">
+    <div class="tool-intro">
+      <h1>Icon packs</h1>
+      <p>Give your folders and cards full-color icons. Build a pack here from your own SVG files, then install it in OneLocker. Installing packs requires OneLocker Pro.</p>
+    </div>
+
+    <noscript><div class="notice error"><div><p>The icon pack editor needs JavaScript. You can still follow the <a href="guide/">advanced guide</a>.</p></div></div></noscript>
+    <div class="notices" id="chooser-notices" role="alert"></div>
+
+    <ul class="choices">
+      <li>
+        <button type="button" class="choice" id="choose-edit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v1M4 7v10a2 2 0 0 0 2 2h4M14.5 19.5l.5-3 4.5-4.5a1.4 1.4 0 0 1 2 2L17 18.5z"/></svg>
+          <strong>Edit icon pack</strong>
+          <span>Open a .oliconpack file, or drop it here.</span>
+        </button>
+      </li>
+      <li>
+        <a class="choice" href="editor/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM12 8v8M8 12h8"/></svg>
+          <strong>Create icon pack</strong>
+          <span>Start from your own SVG files.</span>
+        </a>
+      </li>
+      <li>
+        <a class="choice" href="guide/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
+          <strong>Advanced guide</strong>
+          <span>Make a pack by hand, with the manifest schema.</span>
+        </a>
+      </li>
+    </ul>
+
+    <p class="local-note">Everything happens in your browser. The files you open or add are never uploaded.</p>
+    <input type="file" id="pack-input" accept=".oliconpack" hidden>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap-wide">
+      <span>&copy; 2026 <a href="../../">Sergio Pedri</a></span>
+      <nav>
+        <a href="./">Icon packs</a>
+        <a href="../privacy/">Privacy policy</a>
+        <a href="../terms/">Terms of use</a>
+      </nav>
+      <p class="legal">Google Drive is a trademark of Google LLC.</p>
+    </div>
+  </footer>
+</body>
+</html>

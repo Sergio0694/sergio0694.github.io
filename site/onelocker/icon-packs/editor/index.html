@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneLocker icon packs editor</title>
+  <meta name="description" content="Create and edit OneLocker icon packs in your browser, from your own SVG files.">
+  <link rel="canonical" href="https://www.pedri.it/onelocker/icon-packs/editor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OneLocker icon packs editor">
+  <meta property="og:description" content="Create and edit OneLocker icon packs in your browser, from your own SVG files.">
+  <meta property="og:url" content="https://www.pedri.it/onelocker/icon-packs/editor/">
+  <meta property="og:image" content="https://www.pedri.it/onelocker/images/icon.png">
+  <meta property="og:image:alt" content="The OneLocker app icon, a padlock">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="../../images/icon.svg">
+  <link rel="stylesheet" href="../../../style.css">
+  <script type="module" src="editor.js"></script>
+</head>
+<body class="tool">
+  <header class="site-header">
+    <div class="wrap-wide">
+      <a class="brand" href="../../">
+        <img src="../../images/icon.svg" alt="" width="32" height="32">
+        OneLocker
+      </a>
+      <nav>
+        <a href="../">Icon packs</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../terms/">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-wide">
+    <a class="back" href="../">&larr; Icon packs</a>
+    <h1 id="editor-title">Create icon pack</h1>
+    <noscript><div class="notice error"><div><p>The icon pack editor needs JavaScript. You can still follow the <a href="../guide/">advanced guide</a>.</p></div></div></noscript>
+
+    <div class="notices" aria-live="polite">
+      <div id="error-notice"></div>
+      <div id="success-notice"></div>
+      <div class="warning-group">
+        <div id="duplicate-notice"></div>
+        <div id="warning-notices"></div>
+      </div>
+    </div>
+
+    <form id="pack-form" novalidate>
+      <div class="panel">
+        <h2>Details</h2>
+        <div class="fields">
+          <label class="field">
+            <span>Name</span>
+            <input id="title" maxlength="64" required placeholder="My icons" autocomplete="off">
+            <small class="error-text"></small>
+          </label>
+          <label class="field">
+            <span>Version</span>
+            <input id="version" required autocomplete="off" inputmode="decimal">
+            <small class="hint">Raise it for each update.</small>
+            <small class="error-text"></small>
+          </label>
+          <label class="field">
+            <span>Author <em>optional</em></span>
+            <input id="author" maxlength="64" autocomplete="name">
+            <small class="error-text"></small>
+          </label>
+          <label class="field">
+            <span>Description <em>optional</em></span>
+            <input id="description" maxlength="256" autocomplete="off">
+            <small class="error-text"></small>
+          </label>
+          <div class="field">
+            <label for="pack-id">Pack ID</label>
+            <div class="inline">
+              <input id="pack-id" required spellcheck="false" autocomplete="off">
+              <button type="button" class="button" id="new-id">New</button>
+            </div>
+            <small class="hint">Keep it the same for updates.</small>
+            <small class="error-text"></small>
+          </div>
+          <div class="field">
+            <label for="preview-icon">Preview icon</label>
+            <div class="inline">
+              <span class="preview-thumb"><img id="preview-image" alt="" hidden></span>
+              <select id="preview-icon" disabled></select>
+            </div>
+            <small class="hint">The pack's icon in OneLocker.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="icons-panel">
+        <h2>Icons <span class="count" id="icon-count"></span></h2>
+        <div class="dropzone" id="dropzone">
+          <p>Drop SVG files here</p>
+          <button type="button" class="button" id="add-icons">Add SVG files</button>
+          <p class="hint">Square artwork works best. Cards remember an icon by its ID, so keep IDs when you update a pack.</p>
+        </div>
+        <ul class="icon-grid" id="icon-list"></ul>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="button primary" id="download" disabled>Download icon pack</button>
+      </div>
+    </form>
+
+    <!-- Outside the form, so that picking files is not treated as an edit until an icon is added. -->
+    <input type="file" id="svg-input" accept=".svg,image/svg+xml" multiple hidden>
+  </main>
+
+  <template id="icon-template">
+    <li class="icon-item">
+      <div class="preview"><img alt=""></div>
+      <button type="button" class="remove" title="Remove icon" aria-label="Remove icon">&times;</button>
+      <label class="field">
+        <span>Name</span>
+        <input class="icon-name" maxlength="64" required autocomplete="off">
+        <small class="error-text"></small>
+      </label>
+      <label class="field">
+        <span>ID</span>
+        <input class="icon-id" maxlength="64" required spellcheck="false" autocomplete="off">
+        <small class="error-text"></small>
+      </label>
+      <div class="field">
+        <span>Background <em>optional</em></span>
+        <div class="inline color-row">
+          <span class="swatch" title="Pick a color">
+            <input type="color" class="icon-color" aria-label="Pick a background color">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6.5l4.5 4.5M15 8.5l2.8-2.8a1.8 1.8 0 0 0-2.5-2.5L12.5 6M14.5 9.5l-8 8-3 1 1-3 8-8"/></svg>
+          </span>
+          <input class="icon-hex" maxlength="7" placeholder="None" spellcheck="false" autocomplete="off" aria-label="Background color as HEX">
+          <button type="button" class="button clear" title="No background">Clear</button>
+        </div>
+        <small class="error-text"></small>
+      </div>
+      <p class="warnings" hidden></p>
+    </li>
+  </template>
+
+  <footer class="site-footer">
+    <div class="wrap-wide">
+      <span>&copy; 2026 <a href="../../../">Sergio Pedri</a></span>
+      <nav>
+        <a href="../">Icon packs</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
+      <p class="legal">Google Drive is a trademark of Google LLC.</p>
+    </div>
+  </footer>
+</body>
+</html>

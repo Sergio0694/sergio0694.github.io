@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneLocker icon packs guide</title>
+  <meta name="description" content="The structure of a OneLocker .oliconpack file, its manifest schema and the rules its SVG icons must follow.">
+  <link rel="canonical" href="https://www.pedri.it/onelocker/icon-packs/guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OneLocker icon packs guide">
+  <meta property="og:description" content="The structure of a OneLocker .oliconpack file, its manifest schema and the rules its SVG icons must follow.">
+  <meta property="og:url" content="https://www.pedri.it/onelocker/icon-packs/guide/">
+  <meta property="og:image" content="https://www.pedri.it/onelocker/images/icon.png">
+  <meta property="og:image:alt" content="The OneLocker app icon, a padlock">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="../../images/icon.svg">
+  <link rel="stylesheet" href="../../../style.css">
+  <script type="module" src="guide.js"></script>
+</head>
+<body class="tool">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <img src="../../images/icon.svg" alt="" width="32" height="32">
+        OneLocker
+      </a>
+      <nav>
+        <a href="../">Icon packs</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../terms/">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap document">
+    <a class="back" href="../">&larr; Icon packs</a>
+    <h1>Make an icon pack by hand</h1>
+    <p>Most packs are easiest to make with the <a href="../editor/">editor</a>. This guide is for building the file yourself, for example from a script.</p>
+
+    <h2>Structure</h2>
+    <p>A <code>.oliconpack</code> file is a ZIP archive with a manifest at its root and one SVG per icon in an <code>icons</code> folder. Each SVG is named after its icon's <code>id</code>. Nothing else is allowed in the archive.</p>
+    <div class="code"><pre><code>MyIcons.oliconpack
+├── manifest.json
+└── icons/
+    ├── github.svg
+    └── spotify.svg</code></pre></div>
+
+    <h2>Steps</h2>
+    <p>Create a folder with <code>manifest.json</code> and an <code>icons</code> folder of SVG files. This manifest is a complete example:</p>
+    <div class="code"><pre><code class="json">{
+  "formatVersion": 1,
+  "id": "8F2C41D6-5B7A-4E93-9C18-2A6D7F0B3E54",
+  "version": "1.0.0",
+  "title": "My icons",
+  "description": "Icons for my accounts.",
+  "author": "Your name",
+  "previewIcon": "github",
+  "icons": [
+    { "id": "github", "name": "GitHub", "background": "#101014" },
+    { "id": "spotify", "name": "Spotify" }
+  ]
+}</code></pre></div>
+    <p>Give each pack its own <code>id</code>. In PowerShell, this prints a new one (on macOS or Linux, use <code>uuidgen</code>):</p>
+    <div class="code"><pre><code>[guid]::NewGuid().ToString().ToUpper()</code></pre></div>
+    <p>Compress the two items, not the folder that contains them, so that <code>manifest.json</code> is at the root of the archive. On Windows, select both in File Explorer and choose <strong>Compress to ZIP file</strong>, or use PowerShell 7:</p>
+    <div class="code"><pre><code>Compress-Archive -Path manifest.json, icons -DestinationPath MyIcons.zip
+Rename-Item MyIcons.zip MyIcons.oliconpack</code></pre></div>
+    <p>Do not use Windows PowerShell 5.1 for this, which writes paths OneLocker refuses. On macOS, use the terminal, because Finder adds extra files to the archive:</p>
+    <div class="code"><pre><code>zip -r MyIcons.oliconpack manifest.json icons -x "*.DS_Store"</code></pre></div>
+    <p>Then, in OneLocker, open Settings, then Icon packs, choose Install and pick the file. Installing packs requires OneLocker Pro.</p>
+
+    <h2>Manifest schema</h2>
+    <p>Property names are case-sensitive, and OneLocker refuses a manifest with unknown or repeated properties. That includes <code>$schema</code>, so to check a manifest against this schema, associate the two in your editor's settings instead of adding the property to the file. Text values are trimmed, and may not contain control characters or bidirectional marks.</p>
+    <div class="code"><pre><code class="json">{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OneLocker icon pack manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "id", "version", "title", "previewIcon", "icons"],
+  "properties": {
+    "formatVersion": {
+      "description": "The pack format. Must be 1.",
+      "const": 1
+    },
+    "id": {
+      "description": "A GUID with hyphens. Keep it across versions of the same pack.",
+      "type": "string",
+      "pattern": "^(?!0{8}-0{4}-0{4}-0{4}-0{12}$)[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+    },
+    "version": {
+      "description": "Two to four numbers separated by dots.",
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+){1,3}$"
+    },
+    "title": {
+      "description": "The pack's name.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "previewIcon": {
+      "description": "The id of the icon that stands for the pack.",
+      "$ref": "#/definitions/iconId"
+    },
+    "icons": {
+      "description": "The icons, in the order OneLocker shows them.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 512,
+      "items": { "$ref": "#/definitions/icon" }
+    }
+  },
+  "definitions": {
+    "icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": {
+          "description": "Also the SVG's file name. Cards remember icons by it.",
+          "$ref": "#/definitions/iconId"
+        },
+        "name": {
+          "description": "Shown as the icon's tooltip.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "background": {
+          "description": "The tile color used when an item's color is Automatic.",
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      }
+    },
+    "iconId": {
+      "type": "string",
+      "pattern": "^(?!(con|prn|aux|nul|com[0-9]|lpt[0-9])(\\.|$))[a-z0-9][a-z0-9._-]{0,63}$"
+    }
+  }
+}</code></pre></div>
+
+    <h2>SVG rules</h2>
+    <p>Each SVG needs a <code>viewBox</code>, or a <code>width</code> and a <code>height</code>. A square canvas looks best. Shapes, paths, groups, gradients, clip paths, plain colors and class-based <code>&lt;style&gt;</code> rules draw correctly.</p>
+    <ul>
+      <li><strong>Refused:</strong> scripts, embedded images, animation, links to anything outside the file, event attributes, processing instructions and document type declarations.</li>
+      <li><strong>Not drawn on Windows:</strong> filters, masks, patterns, markers, symbols, text (convert it to paths), <code>em</code> and <code>ex</code> lengths, and stylesheet rules other than class selectors.</li>
+      <li><strong>Contrast:</strong> if a single-color icon nearly matches its background, the background is ignored. Very dark or very light artwork may get a faint backplate.</li>
+    </ul>
+
+    <h2>Limits</h2>
+    <table>
+      <tr><th>Icons per pack</th><td>512</td></tr>
+      <tr><th>Each SVG</th><td>1 MB, 4096 elements, 64 KB per path</td></tr>
+      <tr><th>All SVGs together</th><td>32 MB uncompressed</td></tr>
+      <tr><th>Manifest</th><td>256 KB</td></tr>
+      <tr><th>Pack file</th><td>16 MB</td></tr>
+      <tr><th>Installed packs</th><td>32</td></tr>
+    </table>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 <a href="../../../">Sergio Pedri</a></span>
+      <nav>
+        <a href="../">Icon packs</a>
+        <a href="../../privacy/">Privacy policy</a>
+        <a href="../../terms/">Terms of use</a>
+      </nav>
+      <p class="legal">Google Drive is a trademark of Google LLC.</p>
+    </div>
+  </footer>
+</body>
+</html>
