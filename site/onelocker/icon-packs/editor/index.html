@@ -37,15 +37,6 @@
     <h1 id="editor-title">Create icon pack</h1>
     <noscript><div class="notice error"><div><p>The icon pack editor needs JavaScript. You can still follow the <a href="../guide/">advanced guide</a>.</p></div></div></noscript>
 
-    <div class="notices" aria-live="polite">
-      <div id="error-notice"></div>
-      <div id="success-notice"></div>
-      <div class="warning-group">
-        <div id="duplicate-notice"></div>
-        <div id="warning-notices"></div>
-      </div>
-    </div>
-
     <form id="pack-form" novalidate>
       <div class="panel">
         <h2>Details</h2>
@@ -101,7 +92,16 @@
         <ul class="icon-grid" id="icon-list"></ul>
       </div>
 
+      <!-- Stays at the bottom of the window, so that what is left to fix sits beside the button it disables. -->
       <div class="actions">
+        <div class="notices" aria-live="polite">
+          <div id="error-notice"></div>
+          <div id="success-notice"></div>
+          <div class="warning-group">
+            <div id="duplicate-notice"></div>
+            <div id="warning-notices"></div>
+          </div>
+        </div>
         <button type="submit" class="button primary" id="download" disabled>Download icon pack</button>
       </div>
     </form>

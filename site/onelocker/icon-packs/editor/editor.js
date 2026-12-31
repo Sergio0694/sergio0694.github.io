@@ -41,9 +41,33 @@ function setNotice(slot, message, details = [], kind = slot) {
   if (message) {
     const bar = notice(kind, message, details, () => {});
     container.append(bar);
-    bar.scrollIntoView({ block: "nearest" });
   }
 }
+
+const actions = document.querySelector(".actions");
+
+/**
+ * Sets how far the sticky bottom section hangs below the window. The button and as many whole bars as fit in a
+ * quarter of the window stay in view, and the rest come into view by scrolling to the end of the page. CSS cannot
+ * express this offset.
+ */
+function placeActions() {
+  const top = actions.getBoundingClientRect().top;
+  const height = actions.offsetHeight;
+  const limit = window.innerHeight * 0.25;
+
+  // How much of the section is needed to show each bar, with a margin below it that is no wider than any gap.
+  const ends = [...actions.querySelectorAll(".notice")].map(bar => bar.getBoundingClientRect().bottom - top + 12);
+
+  // A first bar too tall for the limit, such as a long list of files, is cut off at the limit.
+  const shown = height <= limit ? height : ends.findLast(end => end <= limit) ?? limit;
+
+  actions.style.bottom = `${Math.min(0, shown - height)}px`;
+}
+
+// Runs whenever bars are added or removed, or their text wraps differently.
+new ResizeObserver(placeActions).observe(actions);
+window.addEventListener("resize", placeActions);
 
 /** Creates the card for one icon, wires up its fields and appends it to the pack. */
 function addIcon({ bytes, warnings, name, id, background }) {

@@ -735,6 +735,8 @@ img {
   z-index: 1;
   display: flex;
   justify-content: flex-end;
+  align-items: flex-start;
+  gap: 1rem;
   padding: 1rem 0;
   border-top: 1px solid var(--line);
   background: var(--bg);
@@ -758,6 +760,35 @@ img {
 
 .notices > div:not(.notice):not(:has(.notice)) {
   display: none;
+}
+
+/* Beside the download button the bars take the remaining width. */
+.actions .notices {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.actions > .button {
+  flex: none;
+}
+
+@media (max-width: 36rem) {
+  /* Too narrow for two columns, so the button goes above the bars. */
+  .actions {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 0;
+  }
+
+  .actions .notices {
+    flex: none;
+    align-self: stretch;
+  }
+
+  .actions .notices:has(.notice) {
+    margin-top: 1rem;
+  }
 }
 
 /* Lets the warnings from separate sources stack as one group. */
